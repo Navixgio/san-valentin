@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi San Valentín 💗</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ffb199);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+
+/* CONTENIDO */
+.container{
+    position:relative;
+    z-index:1;
+}
+
+.botones{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:20px;
+}
+
+h1{
+    font-size:60px;   /* Más grande */
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:32px;   /* Más grande */
+    margin-bottom:20px;
+}
+
+img{
+    width:280px;      /* Imagen un poco más grande */
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    margin:25px 0;    /* Espacio arriba y abajo */
+}
+
+button{
+    padding:18px 35px;   /* Botones más grandes */
+    border:none;
+    border-radius:25px;
+    font-size:22px;      /* Letras más grandes */
+    cursor:pointer;
+}
+
+.si{ background:#00c853; color:white; }
+.no{ background:#c62828; color:white; }
+
+/* CAPA DE CORAZONES */
+#hearts-container{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:9999;
+}
+
+/* CORAZÓN REAL */
+.heart{
+    position:absolute;
+    width:40px;
+    height:40px;
+    background:#ff1744;
+    transform:rotate(-45deg);
+    animation: floatUp 4s ease-in forwards;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:40px;
+    background:#ff1744;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-20px;
+    left:0;
+}
+
+.heart::after{
+    left:20px;
+    top:0;
+}
+
+
+/* Animación */
+@keyframes floatUp{
+    0%{
+        transform: translateY(0) rotate(-45deg);
+        opacity:1;
+    }
+    100%{
+        transform: translateY(-150vh) rotate(-45deg);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="container">
+    <h1>Niña hermosa...</h1>
+    <h2>¿Quieres ser mi San Valentín? 🥺💘</h2>
+	<img src="foto.png">
+    <div class="botones">
+        <button class="si" onclick="aceptar()">Sí 💕</button>
+        <button class="no" id="noBtn">No 🤬</button>
+    </div>
+</div>
+
+<script>
+let intentos = 0;
+
+
+function aceptar(){
+// 🔹 Eliminar el mensaje OK si existe
+    const mensajeOK = document.getElementById("mensajeOK");
+    if(mensajeOK){
+        mensajeOK.remove();
+    }
+    const container = document.getElementById("hearts-container");
+    const contenido = document.querySelector(".container");
+
+    contenido.style.opacity = "0";
+
+    for(let i=0; i<250; i++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-50px";
+
+        let duration = Math.random() * 2 + 3;
+        heart.style.animationDuration = duration + "s";
+
+        container.appendChild(heart);
+
+        setTimeout(()=>{ heart.remove(); }, duration * 1000);
+    }
+    
+    setTimeout(()=>{
+
+    	const finalContainer = document.createElement("div");
+    	finalContainer.style.position = "fixed";
+    	finalContainer.style.top = "50%";
+    	finalContainer.style.left = "50%";
+    	finalContainer.style.transform = "translate(-50%, -50%)";
+    	finalContainer.style.textAlign = "center";
+    	finalContainer.style.color = "white";
+    	finalContainer.style.zIndex = "10000";
+
+    // Texto principal
+    	const mensaje = document.createElement("div");
+    	mensaje.innerHTML = "Awwwwwww... Sabía que dirías que sí... 🥹";
+    	mensaje.style.fontSize = "50px";
+    	mensaje.style.marginBottom = "20px";
+
+    // Imagen nueva
+    	const imagenFinal = document.createElement("img");
+    	imagenFinal.src = "foto2.png"; // 👈 Cambia por el nombre de tu imagen
+    	imagenFinal.style.width = "280px";
+    	imagenFinal.style.borderRadius = "20px";
+    	imagenFinal.style.boxShadow = "0 0 20px rgba(0,0,0,0.4)";
+    	imagenFinal.style.marginBottom = "15px";
+
+    // Mensaje pequeño
+    	const mensajeExtra = document.createElement("div");
+    	mensajeExtra.innerHTML = "Te amo mucho mi Margio hermosa 💖";
+    	mensajeExtra.style.fontSize = "22px";
+
+    	finalContainer.appendChild(mensaje);
+    	finalContainer.appendChild(imagenFinal);
+    	finalContainer.appendChild(mensajeExtra);
+
+    	document.body.appendChild(finalContainer);
+
+    },4000);
+
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function(){
+
+    intentos++;
+
+    // Cambiar a fixed para que siempre esté en pantalla
+    noBtn.style.position = "fixed";
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const margin = 10;
+
+    const maxX = window.innerWidth - btnWidth - margin;
+    const maxY = window.innerHeight - btnHeight - margin;
+
+    const x = Math.random() * maxX + margin;
+    const y = Math.random() * maxY + margin;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // Si llega a 8 intentos, mostrar texto
+    if(intentos === 6){
+        mostrarMensajeOK();
+    }
+function mostrarMensajeOK(){
+
+    // Evitar que se cree varias veces
+    if(document.getElementById("mensajeOK")) return;
+
+    const mensaje = document.createElement("div");
+    mensaje.id = "mensajeOK";
+    mensaje.innerText = "OK...OK...OK...🤬";
+    mensaje.style.position = "fixed";
+    mensaje.style.bottom = "25px";
+    mensaje.style.left = "50%";
+    mensaje.style.transform = "translateX(-50%)";
+    mensaje.style.fontSize = "28px";
+    mensaje.style.color = "white";
+    mensaje.style.opacity = "0.9";
+    mensaje.style.zIndex = "10000";
+    mensaje.style.transition = "opacity 0.5s ease";
+
+    document.body.appendChild(mensaje);
+}
+});
+
+
+</script>
+</body>
+</html>
